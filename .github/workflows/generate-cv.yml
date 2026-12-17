@@ -1,0 +1,25 @@
+name: Generate CV PDF
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cv-luis-aviles/scripts/**'
+      - '.github/workflows/generate-cv.yml'
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r cv-luis-aviles/scripts/requirements-pdf.txt
+      - run: python cv-luis-aviles/scripts/create_cv.py
+      - name: Commit generated PDF
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cv-luis-aviles/dist/assets/CV_Luis_Aviles.pdf
+          git diff --cached --quiet || (git commit -m "docs: regenerate CV PDF" && git push)
