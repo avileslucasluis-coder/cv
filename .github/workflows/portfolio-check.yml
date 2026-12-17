@@ -1,0 +1,47 @@
+name: Portfolio checks
+on:
+  push:
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate portfolio
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          root = Path('cv-luis-aviles/dist')
+          class Check(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = set()
+                  self.links = []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if 'id' in a:
+                      assert a['id'] not in self.ids, a['id']
+                      self.ids.add(a['id'])
+                  for key in ('href', 'src'):
+                      if key in a:
+                          self.links.append(a[key])
+          p = Check()
+          html = (root / 'index.html').read_text(encoding='utf-8')
+          p.feed(html)
+          for link in p.links:
+              u = urlsplit(link)
+              if u.scheme or u.netloc:
+                  continue
+              if u.path:
+                  assert (root / u.path).is_file(), link
+              elif u.fragment:
+                  assert u.fragment in p.ids, link
+          assert 'App-mantenimiento' in html
+          assert 'api-mantenimiento' in html
+          print('Portfolio checks passed')
+          PY
