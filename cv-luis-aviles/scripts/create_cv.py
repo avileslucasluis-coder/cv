@@ -36,10 +36,14 @@ def job(role, company, date, bullets):
     story.append(KeepTogether(group))
 
 p('LUIS ENRIQUE AVILES LUCAS', 'name')
-p('ASISTENCIA CONTABLE Y ADMINISTRATIVA · TECNOLOGÍA', 'role')
+p('DESARROLLADOR DE SOFTWARE JUNIOR', 'role')
 p('Guayaquil, Ecuador &nbsp; | &nbsp; <link href="https://wa.me/593969951379" color="#152b43">096 995 1379</link><br/><link href="mailto:avileslucasluis@gmail.com" color="#152b43">avileslucasluis@gmail.com</link>', 'contact')
 section('PERFIL PROFESIONAL')
-p('Asistente contable y administrativo con experiencia en facturación, caja chica, retenciones, cuentas por pagar y cobrar e inventarios. Estudiante de Desarrollo de Software con un proyecto realizado en Python y SQL, conocimientos de diseño web, ofimática e inglés intermedio. Combino organización y atención al detalle con la capacidad de aplicar herramientas digitales a necesidades del negocio.')
+p('Estudiante de Desarrollo de Software con proyectos web, móviles y APIs REST. Experiencia administrativa y de inventarios aplicada a soluciones empresariales. Busco oportunidades junior presenciales en Guayaquil o remotas, en horario diurno.')
+p('<link href="https://github.com/avileslucasluis-coder">GitHub: avileslucasluis-coder</link>', 'meta')
+section('PROYECTOS DE SOFTWARE')
+p('<b>Inventario y mantenimiento</b> | Flutter, Dart, NestJS, TypeScript, Prisma, PostgreSQL, Docker. Gestión de equipos, órdenes, stock, roles y JWT. CI con análisis, compilación y pruebas exitosas registradas. <link href="https://github.com/avileslucasluis-coder/App-mantenimiento">App</link> · <link href="https://github.com/avileslucasluis-coder/api-mantenimiento">API</link>')
+p('<b>Registro de personal</b> | Python, FastAPI, React, Vite, SQLModel. Jornadas, centros de costo, filtros y reportes Excel/PDF. <link href="https://github.com/avileslucasluis-coder/registro-personal">Repositorio</link>')
 section('EXPERIENCIA LABORAL')
 job('Asistente contable / Apoyo en bodega', 'PALET CORP S.A.', 'Febrero 2025 – Diciembre 2025', [
     'Registro y control de facturas y retenciones de compras y ventas.',
@@ -53,21 +57,18 @@ job('Pasante administrativo', 'PALET CORP S.A.', 'Agosto 2022', [
     'Digitalización, registro de facturas, organización y archivo de documentación administrativa y del personal.',
     'Elaboración de plantillas y formatos para procesos administrativos.'
 ])
-section('PROYECTO TECNOLÓGICO')
-p('<b>Sistema de registro de entradas y salidas | Python y SQL</b>')
-p('Desarrollo de un sistema para registrar las horas de entrada y salida del personal en los distintos sitios de trabajo de una empresa. Programación en Python y manejo de datos con SQL, aplicados a una necesidad de control de asistencia.')
 section('EDUCACIÓN')
 p('<b>Tecnología en Desarrollo de Software — En curso</b><br/>Instituto Tecnológico Almirante Illingworth')
 p('<b>Bachiller Técnico en Informática</b><br/>Escuela Particular La Consolata')
 section('CAPACITACIÓN COMPLEMENTARIA')
 p('<b>Python (Dominio Medio – Avanzado)</b> — Universidad Estatal de Milagro<br/><b>Contabilidad, Tributación y Laboral</b> — Visión Empresarial')
 section('HABILIDADES E IDIOMAS')
-p('<b>Ofimática:</b> Microsoft Excel, Word y PowerPoint; documentos, hojas de cálculo y presentaciones.<br/><b>Desarrollo:</b> Python, SQL, HTML, CSS, diseño web y JavaScript básico.<br/><b>Inglés:</b> nivel intermedio.<br/><b>Personales:</b> organización, responsabilidad, trabajo en equipo y aprendizaje rápido.')
+p('<b>Ofimática:</b> Microsoft Excel, Word y PowerPoint; documentos, hojas de cálculo y presentaciones.<br/><b>Desarrollo:</b> Python, SQL, HTML, CSS, JavaScript, TypeScript, Dart, Flutter, React, FastAPI, NestJS, PostgreSQL, Prisma, Docker, Git, REST y JWT. Java y Spring Boot (formación).<br/><b>Inglés:</b> nivel intermedio.<br/><b>Personales:</b> organización, responsabilidad, trabajo en equipo y aprendizaje rápido.')
 story.append(Spacer(1, 5))
 p('Referencias laborales disponibles a solicitud.', 'meta')
 
 doc = SimpleDocTemplate(str(OUT), pagesize=A4, leftMargin=43, rightMargin=43, topMargin=32, bottomMargin=30,
-    title='CV | Luis Enrique Aviles Lucas', author='Luis Enrique Aviles Lucas', subject='Contabilidad, administración y tecnología')
+    title='CV | Luis Enrique Aviles Lucas', author='Luis Enrique Aviles Lucas', subject='Desarrollo de software junior')
 def page_decoration(canvas, doc):
     canvas.setStrokeColor(colors.HexColor('#dfe5eb'))
     canvas.setLineWidth(0.5)
