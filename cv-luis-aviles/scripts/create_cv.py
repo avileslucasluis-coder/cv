@@ -5,7 +5,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, KeepTogether, PageBreak
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, KeepTogether, PageBreak, Table, TableStyle, Image
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'dist/assets/CV_Luis_Aviles.pdf'
@@ -14,14 +14,14 @@ pdfmetrics.registerFont(TTFont('CVSans', str(FONT / 'DejaVuSans.ttf')))
 pdfmetrics.registerFont(TTFont('CVSansBold', str(FONT / 'DejaVuSans-Bold.ttf')))
 pdfmetrics.registerFontFamily('CVSans', normal='CVSans', bold='CVSansBold', italic='CVSans', boldItalic='CVSansBold')
 INK = colors.HexColor('#152b43')
-BLUE = colors.HexColor('#315bda')
+BLUE = colors.HexColor('#193D68')
 MUTED = colors.HexColor('#4a5a6b')
 styles = {
-    'name': ParagraphStyle('name', fontName='CVSansBold', fontSize=23, leading=28, textColor=INK, spaceAfter=4),
+    'name': ParagraphStyle('name', fontName='CVSansBold', fontSize=18, leading=22, textColor=INK, spaceAfter=4),
     'role': ParagraphStyle('role', fontName='CVSans', fontSize=11, leading=16, textColor=BLUE, spaceAfter=6),
     'contact': ParagraphStyle('contact', fontName='CVSans', fontSize=9, leading=13, textColor=MUTED, spaceAfter=10),
-    'section': ParagraphStyle('section', fontName='CVSansBold', fontSize=9.7, leading=14, textColor=BLUE, spaceBefore=10, spaceAfter=5),
-    'body': ParagraphStyle('body', fontName='CVSans', fontSize=10, leading=14.5, textColor=INK, spaceAfter=4),
+    'section': ParagraphStyle('section', fontName='CVSansBold', fontSize=9.7, leading=14, textColor=BLUE, spaceBefore=7, spaceAfter=3),
+    'body': ParagraphStyle('body', fontName='CVSans', fontSize=9.2, leading=12.4, textColor=INK, spaceAfter=4),
     'job': ParagraphStyle('job', fontName='CVSansBold', fontSize=9.7, leading=14, textColor=INK, spaceBefore=5, spaceAfter=2),
     'meta': ParagraphStyle('meta', fontName='CVSans', fontSize=8.9, leading=13, textColor=MUTED, spaceAfter=4),
     'bullet': ParagraphStyle('bullet', fontName='CVSans', fontSize=9.3, leading=13.5, textColor=INK, leftIndent=10, firstLineIndent=-8, spaceAfter=2),
@@ -35,9 +35,14 @@ def job(role, company, date, bullets):
     group += [Paragraph('• ' + text, styles['bullet']) for text in bullets]
     story.append(KeepTogether(group))
 
-p('LUIS ENRIQUE AVILES LUCAS', 'name')
-p('DESARROLLADOR DE SOFTWARE JUNIOR | BACKEND · WEB · MÓVIL', 'role')
-p('Guayaquil, Ecuador | 096 995 1379 | avileslucasluis@gmail.com<br/><link href="https://github.com/avileslucasluis-coder" color="#315bda">github.com/avileslucasluis-coder</link>', 'contact')
+photo = Image(str(ROOT / 'dist/assets/luis-aviles.jpg'), width=75, height=92, kind='proportional')
+header = Table([[[
+    Paragraph('LUIS ENRIQUE AVILES LUCAS', styles['name']),
+    Paragraph('DESARROLLADOR DE SOFTWARE JUNIOR', styles['role']),
+    Paragraph('Guayaquil, Ecuador | 0969951379 · 0956196349<br/>avileslucasluis@gmail.com<br/><link href="https://github.com/avileslucasluis-coder">github.com/avileslucasluis-coder</link>', styles['contact'])
+], photo]], colWidths=[420, 77])
+header.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'MIDDLE'),('LINEBELOW',(0,0),(-1,-1),1.4,BLUE),('LEFTPADDING',(0,0),(-1,-1),0),('RIGHTPADDING',(0,0),(-1,-1),0),('BOTTOMPADDING',(0,0),(-1,-1),8)]))
+story.append(header)
 section('PERFIL PROFESIONAL')
 p('Estudiante de Tecnología en Desarrollo de Software con experiencia en proyectos académicos y personales de aplicaciones web y móviles, APIs REST, bases de datos y automatización empresarial. Mi trayectoria en contabilidad, administración y bodega me permite comprender procesos operativos y traducirlos en soluciones digitales. Interés en desarrollo backend, full stack y soporte de aplicaciones.')
 section('COMPETENCIAS TÉCNICAS')
@@ -75,7 +80,7 @@ job('Pasante administrativo', 'PALET CORP S.A.', 'Agosto 2022', [
 ])
 section('FORMACIÓN ACADÉMICA')
 p('<b>Tecnología en Desarrollo de Software | En curso</b><br/>Instituto Tecnológico Almirante Illingworth')
-p('<b>Bachiller Técnico en Informática</b><br/>Escuela Particular La Consolata')
+p('<b>Bachiller Técnico en Informática</b><br/>Escuela Particular La Consolata | 2014–2022')
 section('PROYECTOS ACADÉMICOS COMPLEMENTARIOS')
 p('<b>APIs de gestión académica:</b> Java 17, Spring Boot, GraphQL, JPA y H2. Consultas, mutaciones, matrículas y reportes.')
 p('<b>Seguridad de aplicaciones:</b> autenticación JWT, roles, endpoints protegidos y pruebas con Postman.')
@@ -83,12 +88,16 @@ section('CAPACITACIÓN COMPLEMENTARIA')
 p('<b>Python (Dominio Medio – Avanzado)</b> | Universidad Estatal de Milagro<br/><b>Contabilidad, Tributación y Laboral</b> | Visión Empresarial')
 section('IDIOMAS Y HABILIDADES TRANSVERSALES')
 p('<b>Inglés:</b> nivel intermedio. <b>Ofimática:</b> Excel, Word y PowerPoint.<br/><b>Competencias:</b> organización, resolución de problemas, responsabilidad, trabajo en equipo y aprendizaje continuo.')
+section('REFERENCIAS PROFESIONALES')
+p('Lic. Dayana Denisse Lucas Haro — Contadora, PALET CORP S.A.<br/>Arq. Andrea Panchana — Arquitecta<br/>Ing. Hamilton Jaramillo — Ingeniero Comercial')
 section('DISPONIBILIDAD')
 p('Tiempo completo, horario diurno, de lunes a viernes. Modalidad presencial en Guayaquil o remota desde Ecuador. Referencias laborales disponibles a solicitud.')
 
 doc = SimpleDocTemplate(str(OUT), pagesize=A4, leftMargin=43, rightMargin=43, topMargin=32, bottomMargin=30,
     title='CV | Luis Enrique Aviles Lucas', author='Luis Enrique Aviles Lucas', subject='Desarrollo de software junior')
 def page_decoration(canvas, doc):
+    canvas.setFillColor(BLUE)
+    canvas.rect(0, A4[1]-10, A4[0], 10, fill=1, stroke=0)
     canvas.setStrokeColor(colors.HexColor('#dfe5eb'))
     canvas.setLineWidth(0.5)
     canvas.line(43, 28, A4[0]-43, 28)
