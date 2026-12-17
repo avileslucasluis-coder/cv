@@ -5,7 +5,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, KeepTogether
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, KeepTogether, PageBreak
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'dist/assets/CV_Luis_Aviles.pdf'
@@ -17,11 +17,11 @@ INK = colors.HexColor('#152b43')
 BLUE = colors.HexColor('#315bda')
 MUTED = colors.HexColor('#4a5a6b')
 styles = {
-    'name': ParagraphStyle('name', fontName='CVSansBold', fontSize=21, leading=26, textColor=INK, spaceAfter=4),
+    'name': ParagraphStyle('name', fontName='CVSansBold', fontSize=23, leading=28, textColor=INK, spaceAfter=4),
     'role': ParagraphStyle('role', fontName='CVSans', fontSize=11, leading=16, textColor=BLUE, spaceAfter=6),
     'contact': ParagraphStyle('contact', fontName='CVSans', fontSize=9, leading=13, textColor=MUTED, spaceAfter=10),
-    'section': ParagraphStyle('section', fontName='CVSansBold', fontSize=9.7, leading=14, textColor=BLUE, spaceBefore=7, spaceAfter=4),
-    'body': ParagraphStyle('body', fontName='CVSans', fontSize=9.5, leading=14, textColor=INK, spaceAfter=4),
+    'section': ParagraphStyle('section', fontName='CVSansBold', fontSize=9.7, leading=14, textColor=BLUE, spaceBefore=10, spaceAfter=5),
+    'body': ParagraphStyle('body', fontName='CVSans', fontSize=10, leading=14.5, textColor=INK, spaceAfter=4),
     'job': ParagraphStyle('job', fontName='CVSansBold', fontSize=9.7, leading=14, textColor=INK, spaceBefore=5, spaceAfter=2),
     'meta': ParagraphStyle('meta', fontName='CVSans', fontSize=8.9, leading=13, textColor=MUTED, spaceAfter=4),
     'bullet': ParagraphStyle('bullet', fontName='CVSans', fontSize=9.3, leading=13.5, textColor=INK, leftIndent=10, firstLineIndent=-8, spaceAfter=2),
@@ -36,36 +36,55 @@ def job(role, company, date, bullets):
     story.append(KeepTogether(group))
 
 p('LUIS ENRIQUE AVILES LUCAS', 'name')
-p('DESARROLLADOR DE SOFTWARE JUNIOR', 'role')
-p('Guayaquil, Ecuador &nbsp; | &nbsp; <link href="https://wa.me/593969951379" color="#152b43">096 995 1379</link><br/><link href="mailto:avileslucasluis@gmail.com" color="#152b43">avileslucasluis@gmail.com</link>', 'contact')
+p('DESARROLLADOR DE SOFTWARE JUNIOR | BACKEND · WEB · MÓVIL', 'role')
+p('Guayaquil, Ecuador | 096 995 1379 | avileslucasluis@gmail.com<br/><link href="https://github.com/avileslucasluis-coder" color="#315bda">github.com/avileslucasluis-coder</link>', 'contact')
 section('PERFIL PROFESIONAL')
-p('Estudiante de Desarrollo de Software con proyectos web, móviles y APIs REST. Experiencia administrativa y de inventarios aplicada a soluciones empresariales. Busco oportunidades junior presenciales en Guayaquil o remotas, en horario diurno.')
-p('<link href="https://github.com/avileslucasluis-coder">GitHub: avileslucasluis-coder</link>', 'meta')
-section('PROYECTOS DE SOFTWARE')
-p('<b>Inventario y mantenimiento</b> | Flutter, Dart, NestJS, TypeScript, Prisma, PostgreSQL, Docker. Gestión de equipos, órdenes, stock, roles y JWT. CI con análisis, compilación y pruebas exitosas registradas. <link href="https://github.com/avileslucasluis-coder/App-mantenimiento">App</link> · <link href="https://github.com/avileslucasluis-coder/api-mantenimiento">API</link>')
-p('<b>Registro de personal</b> | Python, FastAPI, React, Vite, SQLModel. Jornadas, centros de costo, filtros y reportes Excel/PDF. <link href="https://github.com/avileslucasluis-coder/registro-personal">Repositorio</link>')
+p('Estudiante de Tecnología en Desarrollo de Software con experiencia en proyectos académicos y personales de aplicaciones web y móviles, APIs REST, bases de datos y automatización empresarial. Mi trayectoria en contabilidad, administración y bodega me permite comprender procesos operativos y traducirlos en soluciones digitales. Interés en desarrollo backend, full stack y soporte de aplicaciones.')
+section('COMPETENCIAS TÉCNICAS')
+p('<b>Backend:</b> Python, FastAPI, TypeScript, NestJS; Java 17, Spring Boot, JPA y GraphQL (formación académica).')
+p('<b>Frontend y móvil:</b> Flutter, Dart, React, Vite, Next.js, HTML, CSS y JavaScript.')
+p('<b>Datos:</b> PostgreSQL, SQL, SQLite, Prisma y SQLModel.')
+p('<b>Seguridad y calidad:</b> JWT, control de acceso por roles, validación de datos, pruebas unitarias, integración y end-to-end.')
+p('<b>Herramientas:</b> Git, GitHub, GitHub Actions, Docker, Postman, Swagger y VS Code.')
+section('PROYECTOS DESTACADOS')
+p('<b>01 | Sistema integral de inventario y mantenimiento</b>', 'job')
+p('Flutter, Dart, NestJS, TypeScript, Prisma, PostgreSQL, Docker', 'meta')
+p('• Gestión de productos, equipos, categorías, órdenes preventivas y correctivas y movimientos de inventario.<br/>• Control de existencias mediante transacciones, validación de stock y permisos de administrador y bodeguero.<br/>• Arquitectura cliente-servidor, API REST, JWT y documentación Swagger.<br/>• GitHub Actions registra análisis, compilación web y pruebas exitosas del frontend y backend.')
+p('<link href="https://github.com/avileslucasluis-coder/App-mantenimiento" color="#315bda">Código de la aplicación</link> | <link href="https://github.com/avileslucasluis-coder/api-mantenimiento" color="#315bda">Código de la API</link>', 'meta')
+p('<b>02 | Sistema de registro de personal</b>', 'job')
+p('Python, FastAPI, React, Vite, SQLModel', 'meta')
+p('• Registro de jornadas, entradas, salidas, almuerzos y centros de costo.<br/>• Operaciones CRUD, filtros e importación de Excel y exportación de reportes en Excel y PDF.')
+p('<link href="https://github.com/avileslucasluis-coder/registro-personal" color="#315bda">Repositorio del proyecto</link>', 'meta')
+p('<b>03 | Portafolio empresarial de pintura en altura</b>', 'job')
+p('Next.js | Sitio de servicios, galería de proyectos y panel administrativo. <link href="https://github.com/avileslucasluis-coder/PINTURA-ALTURA" color="#315bda">Repositorio</link>')
+story.append(PageBreak())
+p('LUIS ENRIQUE AVILES LUCAS', 'name')
+p('EXPERIENCIA PROFESIONAL Y FORMACIÓN', 'role')
 section('EXPERIENCIA LABORAL')
 job('Asistente contable / Apoyo en bodega', 'PALET CORP S.A.', 'Febrero 2025 – Diciembre 2025', [
     'Registro y control de facturas y retenciones de compras y ventas.',
-    'Manejo de caja chica, control de chequeras y revisión de cuentas por pagar y por cobrar.',
+    'Manejo de caja chica, control de chequeras y revisión de cuentas por pagar y cobrar.',
     'Control de inventarios, entradas y salidas de equipos y suministros, revisión de herramientas y organización de materiales.'
 ])
 job('Auxiliar de limpieza', 'Tu pintor Luis', 'Julio 2023 – Diciembre 2024', [
-    'Preparación y limpieza de superficies, apoyo con materiales, lavado de herramientas y orden del área de trabajo.'
+    'Preparación de superficies, apoyo con materiales, mantenimiento de herramientas y organización del área de trabajo.'
 ])
 job('Pasante administrativo', 'PALET CORP S.A.', 'Agosto 2022', [
-    'Digitalización, registro de facturas, organización y archivo de documentación administrativa y del personal.',
+    'Digitalización, registro de facturas y organización de documentación administrativa y del personal.',
     'Elaboración de plantillas y formatos para procesos administrativos.'
 ])
-section('EDUCACIÓN')
-p('<b>Tecnología en Desarrollo de Software — En curso</b><br/>Instituto Tecnológico Almirante Illingworth')
+section('FORMACIÓN ACADÉMICA')
+p('<b>Tecnología en Desarrollo de Software | En curso</b><br/>Instituto Tecnológico Almirante Illingworth')
 p('<b>Bachiller Técnico en Informática</b><br/>Escuela Particular La Consolata')
+section('PROYECTOS ACADÉMICOS COMPLEMENTARIOS')
+p('<b>APIs de gestión académica:</b> Java 17, Spring Boot, GraphQL, JPA y H2. Consultas, mutaciones, matrículas y reportes.')
+p('<b>Seguridad de aplicaciones:</b> autenticación JWT, roles, endpoints protegidos y pruebas con Postman.')
 section('CAPACITACIÓN COMPLEMENTARIA')
-p('<b>Python (Dominio Medio – Avanzado)</b> — Universidad Estatal de Milagro<br/><b>Contabilidad, Tributación y Laboral</b> — Visión Empresarial')
-section('HABILIDADES E IDIOMAS')
-p('<b>Ofimática:</b> Microsoft Excel, Word y PowerPoint; documentos, hojas de cálculo y presentaciones.<br/><b>Desarrollo:</b> Python, SQL, HTML, CSS, JavaScript, TypeScript, Dart, Flutter, React, FastAPI, NestJS, PostgreSQL, Prisma, Docker, Git, REST y JWT. Java y Spring Boot (formación).<br/><b>Inglés:</b> nivel intermedio.<br/><b>Personales:</b> organización, responsabilidad, trabajo en equipo y aprendizaje rápido.')
-story.append(Spacer(1, 5))
-p('Referencias laborales disponibles a solicitud.', 'meta')
+p('<b>Python (Dominio Medio – Avanzado)</b> | Universidad Estatal de Milagro<br/><b>Contabilidad, Tributación y Laboral</b> | Visión Empresarial')
+section('IDIOMAS Y HABILIDADES TRANSVERSALES')
+p('<b>Inglés:</b> nivel intermedio. <b>Ofimática:</b> Excel, Word y PowerPoint.<br/><b>Competencias:</b> organización, resolución de problemas, responsabilidad, trabajo en equipo y aprendizaje continuo.')
+section('DISPONIBILIDAD')
+p('Tiempo completo, horario diurno, de lunes a viernes. Modalidad presencial en Guayaquil o remota desde Ecuador. Referencias laborales disponibles a solicitud.')
 
 doc = SimpleDocTemplate(str(OUT), pagesize=A4, leftMargin=43, rightMargin=43, topMargin=32, bottomMargin=30,
     title='CV | Luis Enrique Aviles Lucas', author='Luis Enrique Aviles Lucas', subject='Desarrollo de software junior')
@@ -73,5 +92,8 @@ def page_decoration(canvas, doc):
     canvas.setStrokeColor(colors.HexColor('#dfe5eb'))
     canvas.setLineWidth(0.5)
     canvas.line(43, 28, A4[0]-43, 28)
+    canvas.setFont('CVSans', 8)
+    canvas.setFillColor(MUTED)
+    canvas.drawRightString(A4[0]-43, 17, f'{doc.page}')
 doc.build(story, onFirstPage=page_decoration, onLaterPages=page_decoration)
 print(OUT)
